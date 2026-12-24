@@ -30,6 +30,9 @@
   "section.details": "Adatok",
   "section.news": "Újdonságok",
   "install.unsigned": "Az appok nincsenek hitelesítve az Apple-nél és a Microsoftnál, mert az fizetős. Ezért kell az első indításhoz egy plusz lépés.",
+  "details.version": "Verzió",
+  "details.released": "Megjelent",
+  "details.downloads": "Letöltések",
   "details.price": "Ára",
   "details.free": "Ingyenes",
   "details.system": "Rendszer",
@@ -60,5 +63,10 @@
   "shots.enlarge": "Nagyítás",
   "shots.prev": "Előző kép",
   "shots.next": "Következő kép",
-  "mode.switch": "Sötét mód"
+  "mode.switch": "Sötét mód",
+  "category.desktop": "Asztali appok",
+  "category.web": "Webappok",
+  "category.game": "Játékok",
+  "filter.label": "Szűrés típus szerint",
+  "filter.all": "Összes"
 }

@@ -30,6 +30,9 @@
   "section.details": "Details",
   "section.news": "What’s new",
   "install.unsigned": "The apps are not signed with Apple or Microsoft, because that costs money. That is why the first start takes one extra step.",
+  "details.version": "Version",
+  "details.released": "Released",
+  "details.downloads": "Downloads",
   "details.price": "Price",
   "details.free": "Free",
   "details.system": "System",
@@ -60,5 +63,10 @@
   "shots.enlarge": "Enlarge",
   "shots.prev": "Previous image",
   "shots.next": "Next image",
-  "mode.switch": "Dark mode"
+  "mode.switch": "Dark mode",
+  "category.desktop": "Desktop apps",
+  "category.web": "Web apps",
+  "category.game": "Games",
+  "filter.label": "Filter by type",
+  "filter.all": "All"
 }

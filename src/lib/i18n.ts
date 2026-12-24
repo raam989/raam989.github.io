@@ -43,3 +43,13 @@ export function languageNames(lang: string, codes: string[]): string {
   const names = new Intl.DisplayNames([lang], { type: 'language' });
   return codes.map((code) => names.of(code) ?? code).join(', ');
 }
+
+/** A number with its digits grouped, e.g. "1,234". */
+export function groupedNumber(lang: string, value: number): string {
+  return new Intl.NumberFormat(lang, { useGrouping: 'always' }).format(value);
+}
+
+/** A date with the name of the month. The time zone is fixed, so every build gives the same day. */
+export function longDate(lang: string, date: string): string {
+  return new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'Europe/Budapest' }).format(new Date(date));
+}

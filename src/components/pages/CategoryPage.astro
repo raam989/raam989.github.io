@@ -1,0 +1,24 @@
+---
+import { categoriesOf, type Kind } from '../../lib/categories';
+import { t } from '../../lib/i18n';
+import { loadProjects } from '../../lib/projects';
+import CardList from '../CardList.astro';
+import Filter from '../Filter.astro';
+import Shell from '../Shell.astro';
+
+interface Props {
+  lang: string;
+  kind: Kind;
+}
+
+const { lang, kind } = Astro.props;
+const { apps } = await loadProjects();
+const { path } = categoriesOf(apps).find((category) => category.kind === kind)!;
+const name = t(lang, `category.${kind}`);
+---
+
+<Shell lang={lang} path={path} title={`${name} · ${t(lang, 'site.title')}`} description={t(lang, 'site.description')}>
+  <h1>{name}</h1>
+  <Filter lang={lang} path={path} />
+  <CardList lang={lang} apps={apps.filter((app) => app.data.kind === kind)} />
+</Shell>

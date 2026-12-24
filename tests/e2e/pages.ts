@@ -45,3 +45,14 @@ export function smallTargets(page: Page): Promise<string[]> {
       .map(({ element, box }) => `${element.outerHTML.slice(0, 90)} ${box.width}x${box.height}`),
   );
 }
+
+/** Texts and buttons of the app cards that stick out of their card, which would cut them off. */
+export function clippedInCards(page: Page): Promise<string[]> {
+  return page.evaluate(() =>
+    [...document.querySelectorAll('main article .body')].flatMap((card) =>
+      [...card.querySelectorAll('.text *')]
+        .filter((element) => element.getBoundingClientRect().right > card.getBoundingClientRect().right + 0.5)
+        .map((element) => `${element.tagName} ${element.textContent!.trim().slice(0, 60)}`),
+    ),
+  );
+}

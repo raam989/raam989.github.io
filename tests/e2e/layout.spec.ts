@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { allPaths, expectNoOverflow, smallTargets, viewports, watch } from './pages';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { allPaths, clippedInCards, expectNoOverflow, smallTargets, viewports, watch } from './pages';
 
 for (const viewport of viewports) {
   test(`pages fit ${viewport.width}x${viewport.height}`, async ({ page }) => {
@@ -20,6 +22,7 @@ test('no horizontal scrolling with 200% text on a 320px screen', async ({ page }
     await page.goto(path);
     await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
     await expectNoOverflow(page, path);
+    expect(await clippedInCards(page), path).toEqual([]);
     const menu = page.locator('[data-menu-open]');
     if ((await menu.count()) > 0) {
       await menu.click();
@@ -68,4 +71,17 @@ test('the installation link does not hide its target under the top bar', async (
       ),
     )
     .toBeGreaterThanOrEqual(0);
+});
+
+test('with only desktop apps there is no filter and no category page', async ({ page }) => {
+  const projects = join(import.meta.dirname, '../../src/content/projects');
+  const published = readdirSync(projects)
+    .filter((id) => id !== '_template' && existsSync(join(projects, id, 'project.yaml')))
+    .map((id) => readFileSync(join(projects, id, 'project.yaml'), 'utf8'))
+    .filter((yaml) => !/^draft\s*:\s*true\b/im.test(yaml));
+  test.skip(published.some((yaml) => !/^kind\s*:\s*desktop\b/m.test(yaml)), 'there is another kind of app');
+  await page.goto('/');
+  await expect(page.locator('main nav.filter')).toHaveCount(0);
+  const response = await page.goto('/games/');
+  expect(response!.status()).toBe(404);
 });

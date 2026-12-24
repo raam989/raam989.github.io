@@ -1,0 +1,35 @@
+---
+import { loadProjects, type Project } from '../lib/projects';
+import Card from './Card.astro';
+
+interface Props {
+  lang: string;
+  apps: Project[];
+}
+
+const { lang, apps } = Astro.props;
+const { textOf } = await loadProjects();
+---
+
+<div class="apps">
+  {apps.map((project, index) => <Card lang={lang} project={project} text={textOf(project.id, lang)} eager={index === 0} />)}
+</div>
+
+<style>
+  .apps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.875rem;
+    margin-top: 1.625rem;
+  }
+
+  @media (min-width: 700px) and (max-width: 1023.98px) {
+    .apps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .apps > :global(:last-child:nth-child(odd)) {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

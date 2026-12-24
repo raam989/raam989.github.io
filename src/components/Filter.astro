@@ -1,0 +1,54 @@
+---
+import { categoriesOf } from '../lib/categories';
+import { localePath, t } from '../lib/i18n';
+import { loadProjects } from '../lib/projects';
+
+interface Props {
+  lang: string;
+  /** Default-language path of the current page. */
+  path: string;
+}
+
+/** Links between the list of all apps and the category pages. Works without JavaScript. */
+const { lang, path } = Astro.props;
+const categories = categoriesOf((await loadProjects()).apps);
+const links = [
+  { path: '/', label: t(lang, 'filter.all') },
+  ...categories.map((category) => ({ path: category.path, label: t(lang, `category.${category.kind}`) })),
+];
+---
+
+{
+  categories.length >= 2 && (
+    <nav class="seg filter" aria-label={t(lang, 'filter.label')}>
+      {links.map((link) => (
+        <a href={localePath(lang, link.path)} aria-current={link.path === path ? 'page' : undefined}>
+          {link.label}
+        </a>
+      ))}
+    </nav>
+  )
+}
+
+<style>
+  .filter {
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 1.25rem;
+  }
+
+  .filter a {
+    padding: 0.25rem 0.875rem;
+    text-align: center;
+  }
+
+  @media (max-width: 479.98px) {
+    .filter {
+      width: auto;
+    }
+
+    .filter a {
+      flex-basis: 40%;
+    }
+  }
+</style>

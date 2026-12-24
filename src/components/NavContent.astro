@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import { categoriesOf } from '../lib/categories';
 import { localePath, t } from '../lib/i18n';
 import { loadProjects, sectionPath } from '../lib/projects';
 import { site } from '../lib/site';
@@ -12,7 +13,10 @@ interface Props {
 
 /** Content shared by the sidebar and the menu dialog. */
 const { lang, path } = Astro.props;
-const apps = (await loadProjects()).apps.slice(0, 6);
+const { apps } = await loadProjects();
+const many = apps.length > 6;
+const listed = many ? [] : apps;
+const categories = categoriesOf(apps).filter(({ kind }) => many || kind === 'game');
 const current = (target: string) => (path === target ? 'page' : undefined);
 ---
 
@@ -20,10 +24,17 @@ const current = (target: string) => (path === target ? 'page' : undefined);
   <nav class="pages" aria-label={t(lang, 'nav.menu')}>
     <a href={localePath(lang, '/')} aria-current={current('/')}>{t(lang, 'nav.apps')}</a>
     {
-      apps.map((app) => (
+      listed.map((app) => (
         <a href={localePath(lang, sectionPath(app))} aria-current={current(sectionPath(app))}>
           <Image src={app.data.icon} alt="" width={24} height={24} densities={[1, 2, 3]} />
           <span>{app.data.name}</span>
+        </a>
+      ))
+    }
+    {
+      categories.map((category) => (
+        <a href={localePath(lang, category.path)} aria-current={current(category.path)}>
+          {t(lang, `category.${category.kind}`)}
         </a>
       ))
     }

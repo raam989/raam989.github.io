@@ -166,7 +166,7 @@ html:not(.js) .js-only {
   }
 }
 
-/* Segmented control: theme mode and language switch. */
+/* Segmented control: language switch and category filter. */
 .seg {
   display: flex;
   flex-wrap: wrap;
@@ -194,7 +194,8 @@ html:not(.js) .js-only {
 }
 
 .seg > [aria-pressed='true'],
-.seg > [aria-current='true'] {
+.seg > [aria-current='true'],
+.seg > [aria-current='page'] {
   background: var(--seg-sel);
   color: var(--text);
   font-weight: 700;

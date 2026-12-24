@@ -69,7 +69,7 @@ const system = systemLine(lang, project.data);
     flex: 1;
     flex-direction: column;
     align-items: flex-start;
-    padding: 1.25rem;
+    padding: min(1.25rem, 7cqi);
   }
 
   .body > :global(.picture) {
@@ -77,11 +77,25 @@ const system = systemLine(lang, project.data);
     border-bottom: 1px solid var(--border);
   }
 
+  .top,
+  .row {
+    max-width: 100%;
+  }
+
+  .row .btn {
+    padding-inline: min(1.25rem, 7cqi);
+  }
+
   .top {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.875rem;
     margin-bottom: 0.875rem;
+  }
+
+  .top > div {
+    flex: 1 1 5em;
   }
 
   .top img {

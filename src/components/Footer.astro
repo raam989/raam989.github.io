@@ -1,5 +1,7 @@
 ---
+import { categoriesOf } from '../lib/categories';
 import { localePath, t } from '../lib/i18n';
+import { loadProjects } from '../lib/projects';
 import { site } from '../lib/site';
 import Heart from './Heart.astro';
 
@@ -8,11 +10,13 @@ interface Props {
 }
 
 const { lang } = Astro.props;
+const categories = categoriesOf((await loadProjects()).apps);
 ---
 
 <footer id="site-footer">
   <div class="links">
     <a href={localePath(lang, '/')}>{t(lang, 'nav.apps')}</a>
+    {categories.map((category) => <a href={localePath(lang, category.path)}>{t(lang, `category.${category.kind}`)}</a>)}
     <a href={localePath(lang, '/about/')}>{t(lang, 'nav.about')}</a>
     <a href={site.github}>{t(lang, 'link.github')}</a>
     <a href={site.kofi}><Heart />{t(lang, 'link.kofi')}</a>

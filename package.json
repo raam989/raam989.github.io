@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "npm run check && astro build",
+    "build:many": "node tests/many-site.mjs",
     "preview": "astro preview",
     "check": "npm run check-locales && astro check",
     "check-locales": "node scripts/check-locales.mjs",

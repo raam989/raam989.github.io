@@ -1,0 +1,17 @@
+---
+import CategoryPage from '../../components/pages/CategoryPage.astro';
+import { localePaths } from '../../lib/i18n';
+import { categoryPaths } from '../../lib/projects';
+
+export async function getStaticPaths() {
+  const categories = await categoryPaths();
+  return localePaths().flatMap((locale) =>
+    categories.map((category) => ({ params: { ...locale.params, ...category.params }, props: category.props })),
+  );
+}
+
+const { lang } = Astro.params;
+const { kind } = Astro.props;
+---
+
+<CategoryPage lang={lang} kind={kind} />

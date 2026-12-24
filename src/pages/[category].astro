@@ -1,0 +1,11 @@
+---
+import CategoryPage from '../components/pages/CategoryPage.astro';
+import { defaultLocale } from '../lib/i18n';
+import { categoryPaths } from '../lib/projects';
+
+export const getStaticPaths = categoryPaths;
+
+const { kind } = Astro.props;
+---
+
+<CategoryPage lang={defaultLocale} kind={kind} />

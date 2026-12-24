@@ -1,10 +1,18 @@
-// A tiny static server for the built site, so the tests run against dist/ on their own port.
+// A tiny static server for a built site, so the tests run against it on their own port.
+// Arguments: port, folder of the site (default dist).
+import { existsSync } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, join, resolve, sep } from 'node:path';
 
-const root = resolve(import.meta.dirname, '../../dist');
 const port = Number(process.argv[2] ?? 4399);
+const folder = process.argv[3] ?? 'dist';
+const root = resolve(import.meta.dirname, '../..', folder);
+if (!existsSync(join(root, 'index.html'))) {
+  const command = folder.startsWith('.many') ? 'npm run build:many' : 'npm run build';
+  console.error(`Nothing to serve: ${root} has no index.html. Run "${command}" first.`);
+  process.exit(1);
+}
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css',

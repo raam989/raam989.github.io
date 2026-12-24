@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { categoriesOf } from './categories';
 import { locales } from './i18n';
 
 export type Project = CollectionEntry<'projects'>;
@@ -82,4 +83,10 @@ export async function detailPaths(section: 'apps' | 'games') {
   return apps
     .filter((project) => sectionPath(project).startsWith(`/${section}/`))
     .map((project) => ({ params: { id: project.id }, props: { id: project.id } }));
+}
+
+/** Route parameters of the category pages that exist. */
+export async function categoryPaths() {
+  const { apps } = await loadProjects();
+  return categoriesOf(apps).map(({ kind, path }) => ({ params: { category: path.replaceAll('/', '') }, props: { kind } }));
 }
