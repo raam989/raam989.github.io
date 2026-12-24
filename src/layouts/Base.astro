@@ -1,7 +1,8 @@
 ---
 import AutoLanguage from '../components/AutoLanguage.astro';
 import ThemeScript from '../components/ThemeScript.astro';
-import { defaultLocale, localePath, locales } from '../lib/i18n';
+import { defaultLocale, localePath, locales, regionOf, t } from '../lib/i18n';
+import { siteImage, socialSize } from '../lib/social-image';
 import '../styles/tokens.css';
 import '../styles/base.css';
 
@@ -12,9 +13,13 @@ interface Props {
   /** Default-language path of the page. Without it there is no canonical or hreflang. */
   path?: string;
   noindex?: boolean;
+  /** Path of the link preview image. */
+  image?: string;
+  /** Structured data for search engines. */
+  data?: object;
 }
 
-const { lang, title, description, path, noindex = false } = Astro.props;
+const { lang, title, description, path, noindex = false, image = siteImage, data } = Astro.props;
 const absolute = (locale: string) => new URL(localePath(locale, path ?? '/'), Astro.site).href;
 ---
 
@@ -37,10 +42,27 @@ const absolute = (locale: string) => new URL(localePath(locale, path ?? '/'), As
             <link rel="alternate" hreflang={locale} href={absolute(locale)} />
           ))}
           <link rel="alternate" hreflang="x-default" href={absolute(defaultLocale)} />
+          <meta property="og:type" content="website" />
+          <meta property="og:site_name" content={t(lang, 'site.brand')} />
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          <meta property="og:url" content={absolute(lang)} />
+          <meta property="og:locale" content={regionOf(lang)} />
+          {locales
+            .filter((locale) => locale !== lang)
+            .map((locale) => (
+              <meta property="og:locale:alternate" content={regionOf(locale)} />
+            ))}
+          <meta property="og:image" content={new URL(image, Astro.site).href} />
+          <meta property="og:image:width" content={String(socialSize.width)} />
+          <meta property="og:image:height" content={String(socialSize.height)} />
+          <meta name="twitter:card" content="summary_large_image" />
         </>
       )
     }
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {data && <script is:inline type="application/ld+json" set:html={JSON.stringify(data).replaceAll('<', '\\u003c')} />}
   </head>
   <body>
     <slot />

@@ -1,0 +1,31 @@
+---
+import badge from '../assets/rustyard.svg?url';
+import { t } from '../lib/i18n';
+import type { Project } from '../lib/projects';
+
+interface Props {
+  lang: string;
+  project: Project;
+}
+
+/** Badge of the app directory where the app is listed. */
+const { lang, project } = Astro.props;
+const { rustyard } = project.data.links;
+---
+
+{
+  rustyard && (
+    <a href={rustyard}>
+      <img src={badge} alt={t(lang, 'link.rustyard')} width="162" height="28" />
+    </a>
+  )
+}
+
+<style>
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 0.75rem;
+  }
+</style>

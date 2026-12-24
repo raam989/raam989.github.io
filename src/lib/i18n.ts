@@ -53,3 +53,9 @@ export function groupedNumber(lang: string, value: number): string {
 export function longDate(lang: string, date: string): string {
   return new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'Europe/Budapest' }).format(new Date(date));
 }
+
+/** Language with its most likely country, the form that link previews use, e.g. "en_US". */
+export function regionOf(lang: string): string {
+  const { language, region } = new Intl.Locale(lang).maximize();
+  return `${language}_${region}`;
+}

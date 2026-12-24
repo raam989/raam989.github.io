@@ -150,3 +150,16 @@ test('the arrow buttons scroll the gallery', async ({ page }) => {
   await expect.poll(() => strip.evaluate((element) => element.scrollLeft)).toBeGreaterThan(100);
   await expect(back).toBeEnabled();
 });
+
+test('the Rustyard badge is served by this site and links to the listing', async ({ page }) => {
+  const problems = watch(page);
+  for (const prefix of ['', '/hu']) {
+    await page.goto(`${prefix}/apps/rust-view/`);
+    const link = page.locator('main a[href="https://rustyard.store/apps/rust-view/"]');
+    await expect(link).toHaveAccessibleName(/Rustyard/);
+    expect(await link.locator('img').evaluate((image: HTMLImageElement) => image.decode().then(() => image.naturalWidth))).toBeGreaterThan(0);
+  }
+  await page.goto('/apps/vid-ripper/');
+  await expect(page.locator('main a[href*="rustyard"]')).toHaveCount(0);
+  expect(problems).toEqual([]);
+});

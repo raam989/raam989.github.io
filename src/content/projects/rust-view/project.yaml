@@ -12,6 +12,8 @@ license: MIT
 languages: [en, hu, de]
 downloads:
   include: ['Rust-View-*-Mac.dmg']
+links:
+  rustyard: https://rustyard.store/apps/rust-view/
 screenshots:
   - { file: ./img/pixelate.webp, id: pixelate }
   - { file: ./img/adjust.webp, id: adjust }

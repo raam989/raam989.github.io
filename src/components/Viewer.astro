@@ -15,7 +15,7 @@ const { lang } = Astro.props;
       <p data-counter aria-live="polite"></p>
       <button type="button" class="btn" data-close autofocus>{t(lang, 'nav.close')}</button>
     </div>
-    <div class="track" data-track></div>
+    <div class="track" data-track tabindex="0" role="group" aria-label={t(lang, 'section.shots')}></div>
     <div class="bottom">
       <button type="button" class="btn" data-previous aria-label={t(lang, 'shots.prev')}>‹</button>
       <p data-caption aria-live="polite"></p>

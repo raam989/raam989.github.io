@@ -35,6 +35,8 @@ links: {}
 #   itch: https://example.itch.io/game
 #   steam: https://store.steampowered.com/app/0
 #   video: https://example.com/video
+# Optional: the page of the app on rustyard.store, shown as a badge.
+#   rustyard: https://rustyard.store/apps/app/
 
 # Every id needs a caption in each language file.
 screenshots: []

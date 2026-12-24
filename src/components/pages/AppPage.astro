@@ -3,10 +3,14 @@ import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import { localePath, t } from '../../lib/i18n';
 import { loadProjects, sectionPath } from '../../lib/projects';
+import { releaseData } from '../../lib/release-data';
+import { socialImagePath } from '../../lib/social-image';
+import { appData } from '../../lib/structured-data';
 import Actions from '../Actions.astro';
 import Facts from '../Facts.astro';
 import Features from '../Features.astro';
 import Install from '../Install.astro';
+import Listing from '../Listing.astro';
 import Screenshots from '../Screenshots.astro';
 import Shell from '../Shell.astro';
 import Status from '../Status.astro';
@@ -24,12 +28,22 @@ const text = textOf(id, lang);
 const { name, icon, cover, status } = project.data;
 const { tagline, intro, notes, news, install } = text.data;
 const path = sectionPath(project);
+const url = new URL(localePath(lang, path), Astro.site).href;
+const image = socialImagePath(project);
+const data = appData(project, text, (await releaseData()).get(id), { url, image: new URL(image, Astro.site).href });
 const hasInstall = install.length > 0;
 const Body = text.body?.trim() ? (await render(text)).Content : undefined;
 const coverWidth = cover ? Math.min(cover.width, 1800) : 0;
 ---
 
-<Shell lang={lang} path={path} title={`${name}: ${tagline} · ${t(lang, 'site.title')}`} description={intro}>
+<Shell
+  lang={lang}
+  path={path}
+  title={`${name}: ${tagline} · ${t(lang, 'site.title')}`}
+  description={intro}
+  image={image}
+  data={data}
+>
   <a class="back" href={localePath(lang)}>{t(lang, 'nav.back')}</a>
   {
     cover && (
@@ -53,7 +67,8 @@ const coverWidth = cover ? Math.min(cover.width, 1800) : 0;
       <Status lang={lang} status={status} />
     </div>
   </div>
-  <Actions lang={lang} project={project} url={new URL(localePath(lang, path), Astro.site).href} installLink={hasInstall} />
+  <Actions lang={lang} project={project} url={url} installLink={hasInstall} />
+  <Listing lang={lang} project={project} />
   <p class="intro">{intro}</p>
 
   <Screenshots lang={lang} project={project} text={text} />

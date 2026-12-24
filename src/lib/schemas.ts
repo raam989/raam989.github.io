@@ -32,6 +32,7 @@ export function projectSchema({ image }: SchemaContext) {
           itch: webUrl.optional(),
           steam: webUrl.optional(),
           video: webUrl.optional(),
+          rustyard: webUrl.optional(),
         })
         .default({}),
       screenshots: z.array(z.strictObject({ file: image(), id: z.string().min(1) })).default([]),

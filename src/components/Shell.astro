@@ -13,6 +13,8 @@ interface Props {
   description: string;
   /** Default-language path of the page. */
   path: string;
+  image?: string;
+  data?: object;
 }
 
 const { lang, path } = Astro.props;
@@ -33,10 +35,10 @@ const { lang, path } = Astro.props;
         </a>
       </div>
     </header>
-    <div class="side">
+    <aside class="side" aria-label={t(lang, 'site.brand')}>
       <a class="brand" href={localePath(lang)}>{t(lang, 'site.brand')}</a>
       <NavContent lang={lang} path={path} />
-    </div>
+    </aside>
     <main id="main" tabindex="-1">
       <slot />
     </main>
