@@ -1,0 +1,38 @@
+---
+import { t } from '../../lib/i18n';
+import { site } from '../../lib/site';
+import Shell from '../Shell.astro';
+
+interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+---
+
+<Shell
+  lang={lang}
+  path="/about/"
+  title={`${t(lang, 'nav.about')} · ${t(lang, 'site.title')}`}
+  description={t(lang, 'about.description')}
+>
+  <h1>{t(lang, 'about.title')}</h1>
+  <div class="card about">
+    <p>{t(lang, 'about.text1')}</p>
+    <p>{t(lang, 'about.text2')}</p>
+    <div class="row">
+      <a class="btn" href={site.github}>{t(lang, 'link.github')}</a>
+    </div>
+  </div>
+</Shell>
+
+<style>
+  .about {
+    max-width: 42.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .row {
+    margin-top: 1rem;
+  }
+</style>

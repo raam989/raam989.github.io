@@ -1,0 +1,48 @@
+---
+import { localePath, t } from '../lib/i18n';
+import { site } from '../lib/site';
+import Heart from './Heart.astro';
+
+interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+---
+
+<footer id="site-footer">
+  <div class="links">
+    <a href={localePath(lang, '/')}>{t(lang, 'nav.apps')}</a>
+    <a href={localePath(lang, '/about/')}>{t(lang, 'nav.about')}</a>
+    <a href={site.github}>{t(lang, 'link.github')}</a>
+    <a href={site.kofi}><Heart />{t(lang, 'link.kofi')}</a>
+  </div>
+</footer>
+
+<style>
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border-top: 1px solid var(--border);
+    padding: 1rem max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom))
+      max(1rem, env(safe-area-inset-left));
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-height: 44px;
+    min-width: 44px;
+  }
+</style>

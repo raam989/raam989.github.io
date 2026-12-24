@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../lib/projects';
+
+interface Props {
+  project: Project;
+  /** Load at once: the picture is visible without scrolling. */
+  eager?: boolean;
+}
+
+/** Cover, else the first screenshot as a "window", else the icon. Decorative. */
+const { project, eager = false } = Astro.props;
+const { cover, screenshots, icon } = project.data;
+const shot = screenshots[0]?.file;
+const image = cover ?? shot;
+const kind = cover ? 'cover' : shot ? 'window' : 'icon';
+
+const limit = image ? Math.min(image.width, cover ? 1200 : 1040) : 0;
+const widths = [...[400, 640, 840].filter((width) => width < limit), limit];
+const sizes = cover
+  ? '(min-width: 1024px) 560px, (min-width: 700px) 50vw, 100vw'
+  : '(min-width: 1024px) 560px, 520px';
+const loading = eager ? 'eager' : 'lazy';
+---
+
+<div class:list={['picture', kind]}>
+  {
+    image ? (
+      <Image src={image} alt="" width={limit} widths={widths} sizes={sizes} loading={loading} fetchpriority={eager ? 'high' : 'auto'} />
+    ) : (
+      <Image src={icon} alt="" width={128} height={128} densities={[1, 2]} loading={loading} />
+    )
+  }
+</div>
+
+<style>
+  .picture {
+    position: relative;
+    min-height: 13.75rem;
+    overflow: hidden;
+    background: var(--seg-track);
+  }
+
+  .cover img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 58% 0;
+  }
+
+  .window img {
+    position: absolute;
+    top: 1.625rem;
+    left: 1.625rem;
+    width: max(100%, 520px);
+    max-width: none;
+    height: auto;
+    border-radius: 10px;
+  }
+
+  .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .icon img {
+    width: 8rem;
+    height: auto;
+  }
+</style>

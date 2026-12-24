@@ -1,0 +1,9 @@
+name: Oxide-Commander
+kind: desktop
+status: soon
+order: 30
+icon: ./img/icon.png
+planned: [mac, windows, linux]
+builtWith: [Rust, Tauri 2, Svelte]
+license: MIT
+languages: [en, hu, de]

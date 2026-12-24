@@ -1,0 +1,96 @@
+---
+import { actionsOf } from '../lib/actions';
+import { t } from '../lib/i18n';
+import type { Project } from '../lib/projects';
+
+interface Props {
+  lang: string;
+  project: Project;
+  /** Absolute address of this page, sent by the share button. */
+  url: string;
+  /** Adds a link to the installation steps further down. */
+  installLink?: boolean;
+}
+
+/** Buttons at the top of a detail page. */
+const { lang, project, url, installLink = false } = Astro.props;
+const actions = actionsOf(project);
+const share = project.data.kind === 'desktop' && actions.some((action) => action.type === 'download');
+---
+
+{
+  (actions.length > 0 || installLink) && (
+    <div class="actions">
+      <div class:list={['row', { 'has-share': share }]}>
+        {share && (
+          <button
+            type="button"
+            class="btn primary share js-only"
+            data-share
+            data-url={url}
+            data-title={project.data.name}
+            data-copied={t(lang, 'share.copied')}
+          >
+            {t(lang, 'action.sendLink')}
+          </button>
+        )}
+        {actions.map((action) => (
+          <a class:list={['btn', { primary: action.primary }]} href={action.href}>
+            {t(lang, `action.${action.type}`)}
+          </a>
+        ))}
+        {installLink && (
+          <a class="install" href="#install">
+            {t(lang, 'action.installSteps')}
+          </a>
+        )}
+      </div>
+      {share && <p class="muted feedback js-only" data-share-status aria-live="polite" />}
+    </div>
+  )
+}
+
+<script>
+  import '../scripts/share';
+</script>
+
+<style>
+  .actions {
+    margin-top: 1.25rem;
+  }
+
+  .row {
+    align-items: center;
+  }
+
+  .install {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.25rem;
+  }
+
+  .feedback {
+    margin: 0.5rem 0 0;
+  }
+
+  .feedback:empty {
+    margin: 0;
+  }
+
+  .share {
+    display: none;
+  }
+
+  @media (hover: none) and (pointer: coarse) {
+    .share {
+      display: inline-flex;
+    }
+
+    :global(html.js) .has-share a.primary {
+      background: var(--control);
+      border-color: var(--border);
+      color: var(--text);
+    }
+  }
+</style>

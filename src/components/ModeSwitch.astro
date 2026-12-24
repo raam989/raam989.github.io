@@ -1,0 +1,58 @@
+---
+import { t } from '../lib/i18n';
+
+interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+---
+
+<button type="button" class="btn mode js-only" role="switch" aria-checked="false" aria-label={t(lang, 'mode.switch')}>
+  <svg class="sun" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="12" cy="12" r="4.5"></circle>
+      <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+    </g>
+  </svg>
+  <svg class="moon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+    <path
+      d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linejoin="round"></path>
+  </svg>
+</button>
+
+<script>
+  import '../scripts/mode';
+</script>
+
+<style>
+  .mode {
+    padding: 0;
+  }
+
+  .moon {
+    display: none;
+  }
+
+  :global(html[data-mode='dark']) .sun {
+    display: none;
+  }
+
+  :global(html[data-mode='dark']) .moon {
+    display: block;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(html:not([data-mode])) .sun {
+      display: none;
+    }
+
+    :global(html:not([data-mode])) .moon {
+      display: block;
+    }
+  }
+</style>

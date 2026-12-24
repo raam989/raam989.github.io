@@ -11,6 +11,13 @@ const dictionaries = new Map(
   Object.entries(files).map(([path, dictionary]) => [path.slice(path.lastIndexOf('/') + 1, -'.json'.length), dictionary]),
 );
 
+const flags = import.meta.glob<string>('../i18n/flags/*.svg', { eager: true, query: '?raw', import: 'default' });
+
+/** SVG source of the flag of a locale. */
+export function flagOf(lang: string): string {
+  return flags[`../i18n/flags/${lang}.svg`] ?? '';
+}
+
 /** All locales that have a dictionary, default locale first. */
 export const locales = [...dictionaries.keys()].sort(
   (a, b) => Number(b === defaultLocale) - Number(a === defaultLocale) || a.localeCompare(b),
@@ -24,4 +31,15 @@ export function t(lang: string, key: Key): string {
 /** Path of a page in the given language. `path` is the default-language path, e.g. "/". */
 export function localePath(lang: string, path = '/'): string {
   return lang === defaultLocale ? path : `/${lang}${path}`;
+}
+
+/** Locales served under their own prefix, as route parameters. */
+export function localePaths() {
+  return locales.filter((lang) => lang !== defaultLocale).map((lang) => ({ params: { lang } }));
+}
+
+/** Names of languages given by code, written in the language of the page. */
+export function languageNames(lang: string, codes: string[]): string {
+  const names = new Intl.DisplayNames([lang], { type: 'language' });
+  return codes.map((code) => names.of(code) ?? code).join(', ');
 }

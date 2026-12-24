@@ -1,0 +1,43 @@
+---
+import { t } from '../lib/i18n';
+import type { Project, ProjectText } from '../lib/projects';
+
+interface Props {
+  lang: string;
+  project: Project;
+  text: ProjectText;
+}
+
+const { lang, project, text } = Astro.props;
+const heading = project.data.status === 'soon' ? 'section.planned' : 'section.features';
+---
+
+{
+  text.data.features.length > 0 && (
+    <section>
+      <h2>{t(lang, heading)}</h2>
+      <div class="card grid">
+        {text.data.features.map((feature) => (
+          <div>
+            <h3>{feature.title}</h3>
+            <p>{feature.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.625rem), 1fr));
+    gap: 1.125rem 1.75rem;
+  }
+
+  p {
+    margin: 0;
+    color: var(--grey);
+    font-size: 0.9375rem;
+  }
+</style>

@@ -1,0 +1,10 @@
+---
+import AboutPage from '../../components/pages/AboutPage.astro';
+import { localePaths } from '../../lib/i18n';
+
+export const getStaticPaths = localePaths;
+
+const { lang } = Astro.params;
+---
+
+<AboutPage lang={lang} />

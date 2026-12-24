@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import { localePath, t } from '../lib/i18n';
+import { loadProjects, sectionPath } from '../lib/projects';
+import { site } from '../lib/site';
+import Heart from './Heart.astro';
+
+interface Props {
+  lang: string;
+  path: string;
+}
+
+/** Content shared by the sidebar and the menu dialog. */
+const { lang, path } = Astro.props;
+const apps = (await loadProjects()).apps.slice(0, 6);
+const current = (target: string) => (path === target ? 'page' : undefined);
+---
+
+<div class="content">
+  <nav class="pages" aria-label={t(lang, 'nav.menu')}>
+    <a href={localePath(lang, '/')} aria-current={current('/')}>{t(lang, 'nav.apps')}</a>
+    {
+      apps.map((app) => (
+        <a href={localePath(lang, sectionPath(app))} aria-current={current(sectionPath(app))}>
+          <Image src={app.data.icon} alt="" width={24} height={24} densities={[1, 2, 3]} />
+          <span>{app.data.name}</span>
+        </a>
+      ))
+    }
+    <a href={localePath(lang, '/about/')} aria-current={current('/about/')}>{t(lang, 'nav.about')}</a>
+  </nav>
+  <div class="tools">
+    <a class="btn" href={site.kofi}><Heart />{t(lang, 'link.kofi')}</a>
+  </div>
+</div>
+
+<style>
+  .content {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+  }
+
+  .pages {
+    display: grid;
+    gap: 2px;
+  }
+
+  .pages a {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 44px;
+    padding: 0.25rem 0.625rem;
+    border-radius: var(--radius);
+    color: var(--text);
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+
+  .pages img {
+    flex: none;
+    width: 24px;
+    height: 24px;
+  }
+
+  @media (hover: hover) {
+    .pages a:hover {
+      background: var(--control-hover);
+    }
+  }
+
+  .pages a[aria-current] {
+    background: var(--nav-sel);
+    color: var(--accent-text);
+    font-weight: 700;
+  }
+
+  @media (hover: hover) {
+    .pages a[aria-current]:hover {
+      background: var(--nav-sel);
+    }
+  }
+
+  .tools {
+    display: grid;
+    gap: 0.625rem;
+    margin-top: auto;
+    padding-top: 1.25rem;
+  }
+
+  .tools .btn {
+    padding-inline: 0.5rem;
+  }
+</style>

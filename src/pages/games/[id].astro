@@ -1,0 +1,11 @@
+---
+import AppPage from '../../components/pages/AppPage.astro';
+import { defaultLocale } from '../../lib/i18n';
+import { detailPaths } from '../../lib/projects';
+
+export const getStaticPaths = () => detailPaths('games');
+
+const { id } = Astro.props;
+---
+
+<AppPage lang={defaultLocale} id={id} />

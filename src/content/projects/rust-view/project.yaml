@@ -1,0 +1,18 @@
+name: Rust-View
+kind: desktop
+status: released
+order: 20
+icon: ./img/icon.png
+cover: ./img/banner.webp
+repo: raam989/rust-view
+platforms: [mac]
+planned: [windows, linux]
+builtWith: [Rust, egui]
+license: MIT
+languages: [en, hu, de]
+downloads:
+  include: ['Rust-View-*-Mac.dmg']
+screenshots:
+  - { file: ./img/pixelate.webp, id: pixelate }
+  - { file: ./img/adjust.webp, id: adjust }
+  - { file: ./img/watermark.webp, id: watermark }

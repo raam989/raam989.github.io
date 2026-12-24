@@ -1,15 +1,21 @@
 ---
+import AutoLanguage from '../components/AutoLanguage.astro';
+import ThemeScript from '../components/ThemeScript.astro';
 import { defaultLocale, localePath, locales } from '../lib/i18n';
+import '../styles/tokens.css';
+import '../styles/base.css';
 
 interface Props {
   lang: string;
   title: string;
   description: string;
+  /** Default-language path of the page. Without it there is no canonical or hreflang. */
   path?: string;
+  noindex?: boolean;
 }
 
-const { lang, title, description, path = '/' } = Astro.props;
-const absolute = (locale: string) => new URL(localePath(locale, path), Astro.site).href;
+const { lang, title, description, path, noindex = false } = Astro.props;
+const absolute = (locale: string) => new URL(localePath(locale, path ?? '/'), Astro.site).href;
 ---
 
 <!doctype html>
@@ -18,65 +24,25 @@ const absolute = (locale: string) => new URL(localePath(locale, path), Astro.sit
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark light" />
+    <ThemeScript />
+    {lang === defaultLocale && path !== undefined && <AutoLanguage path={path} />}
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={absolute(lang)} />
-    {locales.map((locale) => <link rel="alternate" hreflang={locale} href={absolute(locale)} />)}
-    <link rel="alternate" hreflang="x-default" href={absolute(defaultLocale)} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {
+      path !== undefined && (
+        <>
+          <link rel="canonical" href={absolute(lang)} />
+          {locales.map((locale) => (
+            <link rel="alternate" hreflang={locale} href={absolute(locale)} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={absolute(defaultLocale)} />
+        </>
+      )
+    }
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
     <slot />
   </body>
 </html>
-
-<style is:global>
-  :root {
-    color-scheme: dark light;
-    --bg: #1c1c1e;
-    --panel: #2a2a2d;
-    --border: #3d3d41;
-    --control: #38383c;
-    --control-hover: #47474c;
-    --text: #f2f2f4;
-    --grey: #9d9da3;
-    --accent: #ff9001;
-    --accent-fg: #1b1b1e;
-    --accent-text: #ffac41;
-    --radius: 10px;
-  }
-
-  @media (prefers-color-scheme: light) {
-    :root {
-      --bg: #f4f4f6;
-      --panel: #ffffff;
-      --border: #dddde2;
-      --control: #fbfbfc;
-      --control-hover: #e8e8ed;
-      --text: #1d1d1f;
-      --grey: #6e6e73;
-      --accent: #e67e00;
-      --accent-text: #965200;
-    }
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 100%/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-  }
-
-  a {
-    color: var(--accent-text);
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-</style>

@@ -1,0 +1,21 @@
+name: Vid-Ripper
+kind: desktop
+status: released
+order: 10
+icon: ./img/icon.png
+repo: raam989/Vid-Ripper
+platforms: [mac, windows, linux]
+builtWith: [Rust, Tauri 2, Svelte]
+license: MIT
+languages: [en, hu, de]
+downloads:
+  include:
+    - 'Vid-Ripper-*-Mac.dmg'
+    - 'Vid-Ripper-*-Mac.zip'
+    - 'Vid-Ripper-*-Windows-Setup.exe'
+    - 'Vid-Ripper-*-Windows-portable.zip'
+    - 'Vid-Ripper-*-Linux-x86_64.tar.gz'
+screenshots:
+  - { file: ./img/downloader.webp, id: downloader }
+  - { file: ./img/library.webp, id: library }
+  - { file: ./img/settings.webp, id: settings }

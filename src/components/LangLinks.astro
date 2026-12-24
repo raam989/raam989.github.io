@@ -1,0 +1,52 @@
+---
+import { defaultLocale, flagOf, localePath, locales, t } from '../lib/i18n';
+
+interface Props {
+  lang: string;
+  path: string;
+}
+
+const { lang, path } = Astro.props;
+const ordered = [...locales.filter((locale) => locale !== defaultLocale), defaultLocale];
+---
+
+<nav class="seg" aria-label={t(lang, 'lang.switch')}>
+  {
+    ordered.map((locale) => (
+      <a
+        href={localePath(locale, path)}
+        lang={locale}
+        hreflang={locale}
+        data-lang-link
+        aria-label={t(locale, 'lang.name')}
+        aria-current={locale === lang ? 'true' : undefined}
+      >
+        <span class="flag" aria-hidden="true" set:html={flagOf(locale)} />
+        {t(locale, 'lang.short')}
+      </a>
+    ))
+  }
+</nav>
+
+<script>
+  import '../scripts/lang-choice';
+</script>
+
+<style>
+  nav a {
+    gap: 0.3125rem;
+  }
+
+  .flag {
+    display: flex;
+    flex: none;
+    width: 1.125rem;
+    outline: 1px solid var(--border);
+  }
+
+  .flag :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+import { defaultLocale, localePath, locales } from '../lib/i18n';
+
+interface Props {
+  /** Default-language path of the page. */
+  path: string;
+}
+
+const { path } = Astro.props;
+const targets = Object.fromEntries(
+  locales.filter((locale) => locale !== defaultLocale).map((locale) => [locale, localePath(locale, path)]),
+);
+---
+
+<script is:inline define:vars={{ targetList: targets, localeList: locales }}>
+  (() => {
+    let saved = null;
+    try {
+      saved = localStorage.getItem('lang');
+    } catch {}
+    const wanted = localeList.includes(saved) ? saved : (navigator.languages[0] || '').split('-')[0].toLowerCase();
+    if (!Object.hasOwn(targetList, wanted)) return;
+    if (document.referrer.startsWith(`${location.origin}/`)) return;
+    location.replace(targetList[wanted] + location.search + location.hash);
+  })();
+</script>

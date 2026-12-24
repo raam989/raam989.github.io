@@ -1,0 +1,62 @@
+---
+import { languageNames, t } from '../lib/i18n';
+import type { Project } from '../lib/projects';
+import { systemLine } from '../lib/system';
+
+interface Props {
+  lang: string;
+  project: Project;
+}
+
+const { lang, project } = Astro.props;
+const { kind, languages, builtWith, license } = project.data;
+
+const facts = [
+  [t(lang, 'details.price'), kind === 'game' ? '' : t(lang, 'details.free')],
+  [t(lang, 'details.system'), systemLine(lang, project.data)],
+  [t(lang, 'details.languages'), languageNames(lang, languages)],
+  [t(lang, 'details.built'), builtWith.join(', ')],
+  [t(lang, 'details.license'), license ?? ''],
+].filter(([, value]) => value);
+---
+
+{
+  facts.length > 0 && (
+    <section>
+      <h2>{t(lang, 'section.details')}</h2>
+      <dl class="card">
+        {facts.map(([label, value]) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )
+}
+
+<style>
+  dl {
+    display: grid;
+    gap: 0.625rem;
+    margin: 0;
+  }
+
+  dl div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+    font-size: 0.9375rem;
+  }
+
+  dt {
+    color: var(--grey);
+  }
+
+  dd {
+    margin: 0 0 0 auto;
+    text-align: end;
+  }
+</style>

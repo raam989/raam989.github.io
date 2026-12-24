@@ -1,0 +1,41 @@
+# Data of one app that does not depend on the language. Texts go to en.md, hu.md.
+name: App name
+# desktop | web | game
+kind: desktop
+# released | beta | soon | archived
+status: soon
+# A draft is visible only in the dev server (npm run dev). Remove the line to publish.
+draft: true
+# Position on the home page, lower comes first.
+order: 100
+# Required. Put the file into the img/ folder.
+icon: ./img/icon.png
+# cover: ./img/banner.webp
+
+# Public GitHub repository as owner/name. Required for a released desktop app.
+# Never write a private repository here.
+# repo: owner/name
+
+# mac | windows | linux
+platforms: []
+planned: []
+builtWith: []
+# license: MIT
+# Language codes of the app itself, e.g. [en, hu, de]
+languages: [en]
+
+# Files counted as downloads (desktop).
+# downloads:
+#   include: ['App-*-Mac.dmg']
+# showDownloads: true
+
+# A released web app needs "open", a released game needs "itch" or "steam".
+links: {}
+#   open: https://example.com
+#   itch: https://example.itch.io/game
+#   steam: https://store.steampowered.com/app/0
+#   video: https://example.com/video
+
+# Every id needs a caption in each language file.
+screenshots: []
+#   - { file: ./img/main.webp, id: main }

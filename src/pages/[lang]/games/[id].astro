@@ -1,0 +1,17 @@
+---
+import AppPage from '../../../components/pages/AppPage.astro';
+import { localePaths } from '../../../lib/i18n';
+import { detailPaths } from '../../../lib/projects';
+
+export async function getStaticPaths() {
+  const apps = await detailPaths('games');
+  return localePaths().flatMap((locale) =>
+    apps.map((app) => ({ params: { ...locale.params, ...app.params }, props: app.props })),
+  );
+}
+
+const { lang } = Astro.params;
+const { id } = Astro.props;
+---
+
+<AppPage lang={lang} id={id} />

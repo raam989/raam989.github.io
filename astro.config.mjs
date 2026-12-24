@@ -15,6 +15,9 @@ export default defineConfig({
     locales,
     routing: { prefixDefaultLocale: false },
   },
+  vite: {
+    build: { cssTarget: ['chrome123', 'edge123', 'firefox120', 'safari17.5'] },
+  },
   integrations: [
     sitemap({
       i18n: {
