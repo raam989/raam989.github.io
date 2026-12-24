@@ -1,0 +1,12 @@
+---
+import ComingSoon from '../../components/ComingSoon.astro';
+import { defaultLocale, locales } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return locales.filter((lang) => lang !== defaultLocale).map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+---
+
+<ComingSoon lang={lang} />
