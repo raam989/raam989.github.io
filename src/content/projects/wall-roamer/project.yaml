@@ -1,0 +1,14 @@
+name: Wall-Roamer
+kind: mobile
+status: soon
+order: 40
+icon: ./img/icon.png
+cover: ./img/banner.webp
+planned: [android]
+builtWith: [Kotlin, Jetpack Compose]
+license: MIT
+languages: [en, hu]
+screenshots:
+  - { file: ./img/home.webp, id: home }
+  - { file: ./img/pictures.webp, id: pictures }
+  - { file: ./img/settings.webp, id: settings }

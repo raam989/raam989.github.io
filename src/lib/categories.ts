@@ -11,6 +11,7 @@ export interface Category {
 /** Fixed order of the categories. */
 const all: readonly Category[] = [
   { kind: 'desktop', path: '/desktop/' },
+  { kind: 'mobile', path: '/mobile/' },
   { kind: 'web', path: '/web/' },
   { kind: 'game', path: '/games/' },
 ];

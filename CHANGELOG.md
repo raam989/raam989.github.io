@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- Cards show the systems of the app with icons, the ones not available yet in grey
+- Page for Wall-Roamer, an Android app in progress
+- New app type: mobile
+
 ## 1.0.0
 
 First complete version.

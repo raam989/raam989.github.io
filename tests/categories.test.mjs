@@ -22,9 +22,10 @@ test('below six apps only the games get a category', () => {
 test('from six apps every present kind is listed in a fixed order', () => {
   assert.deepEqual(kinds({ game: 1, web: 2, desktop: 3 }), ['desktop', 'web', 'game']);
   assert.deepEqual(kinds({ web: 3, desktop: 3 }), ['desktop', 'web']);
+  assert.deepEqual(kinds({ web: 1, mobile: 1, desktop: 4 }), ['desktop', 'mobile', 'web']);
 });
 
 test('the paths of the categories', () => {
-  const paths = categoriesOf(appsOf({ desktop: 2, web: 2, game: 2 })).map((category) => category.path);
-  assert.deepEqual(paths, ['/desktop/', '/web/', '/games/']);
+  const paths = categoriesOf(appsOf({ desktop: 2, mobile: 1, web: 2, game: 2 })).map((category) => category.path);
+  assert.deepEqual(paths, ['/desktop/', '/mobile/', '/web/', '/games/']);
 });

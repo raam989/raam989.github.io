@@ -1,7 +1,7 @@
 import type { SchemaContext } from 'astro:content';
 import { z } from 'astro/zod';
 
-const platform = z.enum(['mac', 'windows', 'linux']);
+const platform = z.enum(['mac', 'windows', 'linux', 'android']);
 const webUrl = z.url({ protocol: /^https?$/ });
 
 /** Schema of `project.yaml`: everything about an app that does not depend on the language. */
@@ -9,7 +9,7 @@ export function projectSchema({ image }: SchemaContext) {
   return z
     .strictObject({
       name: z.string().min(1),
-      kind: z.enum(['desktop', 'web', 'game']),
+      kind: z.enum(['desktop', 'mobile', 'web', 'game']),
       status: z.enum(['released', 'beta', 'soon', 'archived']),
       draft: z.boolean().default(false),
       order: z.number(),
@@ -48,10 +48,10 @@ export function projectSchema({ image }: SchemaContext) {
       });
 
       if (project.status === 'soon') return;
-      if (project.kind === 'desktop') {
-        if (!project.repo) fail(['repo'], 'a desktop app that is not "soon" needs a repo');
+      if (project.kind === 'desktop' || project.kind === 'mobile') {
+        if (!project.repo) fail(['repo'], `a ${project.kind} app that is not "soon" needs a repo`);
         if (!project.downloads.include) {
-          fail(['downloads', 'include'], 'a desktop app that is not "soon" needs downloads.include');
+          fail(['downloads', 'include'], `a ${project.kind} app that is not "soon" needs downloads.include`);
         }
       }
       if (project.kind === 'web' && !project.links.open) {

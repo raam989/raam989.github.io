@@ -1,6 +1,6 @@
 # Data of one app that does not depend on the language. Texts go to en.md, hu.md.
 name: App name
-# desktop | web | game
+# desktop | mobile | web | game
 kind: desktop
 # released | beta | soon | archived
 status: soon
@@ -12,11 +12,11 @@ order: 100
 icon: ./img/icon.png
 # cover: ./img/banner.webp
 
-# Public GitHub repository as owner/name. Required for a released desktop app.
+# Public GitHub repository as owner/name. Required for a released desktop or mobile app.
 # Never write a private repository here.
 # repo: owner/name
 
-# mac | windows | linux
+# mac | windows | linux | android
 platforms: []
 planned: []
 builtWith: []
@@ -24,7 +24,7 @@ builtWith: []
 # Language codes of the app itself, e.g. [en, hu, de]
 languages: [en]
 
-# Files counted as downloads (desktop).
+# Files counted as downloads (desktop, mobile).
 # downloads:
 #   include: ['App-*-Mac.dmg']
 # showDownloads: true

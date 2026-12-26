@@ -9,7 +9,7 @@ const apps = existsSync(content)
       .filter((id) => id !== '_template')
       .map((id) => {
         const yaml = readFileSync(join(content, id, 'project.yaml'), 'utf8');
-        const kind = /"?kind"?\s*:\s*"?(desktop|web|game)/.exec(yaml)![1];
+        const kind = /"?kind"?\s*:\s*"?(desktop|mobile|web|game)/.exec(yaml)![1];
         return { id, kind, path: `/${kind === 'game' ? 'games' : 'apps'}/${id}/` };
       })
   : [];

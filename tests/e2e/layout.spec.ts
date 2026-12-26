@@ -73,15 +73,25 @@ test('the installation link does not hide its target under the top bar', async (
     .toBeGreaterThanOrEqual(0);
 });
 
-test('with only desktop apps there is no filter and no category page', async ({ page }) => {
+test('with few apps and no game there is no filter and no category page', async ({ page }) => {
   const projects = join(import.meta.dirname, '../../src/content/projects');
   const published = readdirSync(projects)
     .filter((id) => id !== '_template' && existsSync(join(projects, id, 'project.yaml')))
     .map((id) => readFileSync(join(projects, id, 'project.yaml'), 'utf8'))
     .filter((yaml) => !/^draft\s*:\s*true\b/im.test(yaml));
-  test.skip(published.some((yaml) => !/^kind\s*:\s*desktop\b/m.test(yaml)), 'there is another kind of app');
+  test.skip(published.length >= 6 || published.some((yaml) => /^kind\s*:\s*game\b/m.test(yaml)), 'there are categories');
   await page.goto('/');
   await expect(page.locator('main nav.filter')).toHaveCount(0);
   const response = await page.goto('/games/');
   expect(response!.status()).toBe(404);
+});
+
+test('the cards show the available systems, and the planned ones in grey', async ({ page }) => {
+  await page.goto('/');
+  const systems = (id: string) => page.locator('main article').filter({ has: page.locator(`a[href="/apps/${id}/"]`) }).locator('li');
+  await expect(systems('rust-view')).toHaveCount(3);
+  await expect(systems('rust-view').filter({ hasText: 'Mac' })).not.toHaveClass(/planned/);
+  await expect(systems('rust-view').filter({ hasText: 'Windows' })).toHaveClass(/planned/);
+  for (const item of await systems('rust-view').all()) await expect(item.locator('svg')).toBeVisible();
+  await expect(systems('wall-roamer')).toHaveText([/Android/]);
 });

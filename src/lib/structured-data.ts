@@ -3,7 +3,7 @@ import type { Project, ProjectText } from './projects';
 import type { ReleaseInfo } from './releases';
 import { site } from './site';
 
-const systems = { mac: 'macOS', windows: 'Windows', linux: 'Linux' } as const;
+const systems = { mac: 'macOS', windows: 'Windows', linux: 'Linux', android: 'Android' } as const;
 
 interface Page {
   url: string;

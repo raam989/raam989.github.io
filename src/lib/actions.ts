@@ -17,7 +17,7 @@ export function actionsOf({ data }: Project): Action[] {
   const github = repo && `https://github.com/${repo}`;
 
   if (status !== 'soon') {
-    if (kind === 'desktop') add('download', github && `${github}/releases/latest`, true);
+    if (kind === 'desktop' || kind === 'mobile') add('download', github && `${github}/releases/latest`, true);
     if (kind === 'web') add('open', links.open, true);
     if (kind === 'game') {
       add('itch', links.itch, true);
