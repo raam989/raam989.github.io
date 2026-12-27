@@ -102,20 +102,20 @@ test.describe('image viewer', () => {
 
     await page.locator('a[data-shot]').nth(1).click();
     await expect(viewer(page)).toBeVisible();
-    await expect(counter(page)).toHaveText('2 / 3');
-    await expect(viewer(page).locator('img')).toHaveCount(3);
+    await expect(counter(page)).toHaveText('2 / 6');
+    await expect(viewer(page).locator('img')).toHaveCount(6);
     await page.keyboard.press('ArrowRight');
-    await expect(counter(page)).toHaveText('3 / 3');
+    await expect(counter(page)).toHaveText('3 / 6');
     await page.keyboard.press('ArrowLeft');
     await page.keyboard.press('ArrowLeft');
-    await expect(counter(page)).toHaveText('1 / 3');
+    await expect(counter(page)).toHaveText('1 / 6');
     await viewer(page).locator('[data-next]').click();
-    await expect(counter(page)).toHaveText('2 / 3');
-    await expect(viewer(page).locator('[data-caption]')).toHaveText('Brightness, contrast, saturation');
+    await expect(counter(page)).toHaveText('2 / 6');
+    await expect(viewer(page).locator('[data-caption]')).toHaveText('Two pictures side by side');
     // What a swipe does.
     await viewer(page).locator('[data-track]').evaluate((track) => (track.scrollLeft = track.clientWidth * 2));
-    await expect(counter(page)).toHaveText('3 / 3');
-    expect(large.length).toBe(3);
+    await expect(counter(page)).toHaveText('3 / 6');
+    expect(large.length).toBe(6);
     expect(problems).toEqual([]);
   });
 

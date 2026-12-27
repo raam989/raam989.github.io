@@ -15,6 +15,9 @@ downloads:
 links:
   rustyard: https://rustyard.store/apps/rust-view/
 screenshots:
+  - { file: ./img/viewer.webp, id: viewer }
+  - { file: ./img/compare.webp, id: compare }
+  - { file: ./img/grid.webp, id: grid }
   - { file: ./img/pixelate.webp, id: pixelate }
   - { file: ./img/adjust.webp, id: adjust }
   - { file: ./img/watermark.webp, id: watermark }

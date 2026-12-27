@@ -28,7 +28,7 @@ test('the Menu button leads to the footer with the pages', async ({ page }) => {
 test('texts, links and large images of an app are there', async ({ page }) => {
   await page.goto('/apps/rust-view/');
   await expect(page.locator('pre')).toContainText('xattr');
-  await expect(page.locator('figure img')).toHaveCount(3);
+  await expect(page.locator('figure img')).toHaveCount(6);
   const href = await page.locator('a[data-shot]').first().getAttribute('href');
   expect((await page.request.get(href!)).ok()).toBe(true);
 });
