@@ -94,4 +94,5 @@ test('the cards show the available systems, and the planned ones in grey', async
   await expect(systems('rust-view').filter({ hasText: 'Windows' })).toHaveClass(/planned/);
   for (const item of await systems('rust-view').all()) await expect(item.locator('svg')).toBeVisible();
   await expect(systems('wall-roamer')).toHaveText([/Android/]);
+  await expect(systems('wall-roamer')).not.toHaveClass(/planned/);
 });

@@ -1,14 +1,18 @@
 name: Wall-Roamer
 kind: mobile
-status: soon
+status: released
 order: 40
 icon: ./img/icon.png
 cover: ./img/banner.webp
-planned: [android]
+repo: raam989/Wall-roamer
+platforms: [android]
 builtWith: [Kotlin, Jetpack Compose]
 license: MIT
 languages: [en, hu]
+downloads:
+  include: ['Wall-Roamer-*.apk']
 screenshots:
   - { file: ./img/home.webp, id: home }
+  - { file: ./img/away.webp, id: away }
   - { file: ./img/pictures.webp, id: pictures }
   - { file: ./img/settings.webp, id: settings }
