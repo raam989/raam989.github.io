@@ -3,6 +3,7 @@ kind: desktop
 status: released
 order: 10
 icon: ./img/icon.png
+cover: ./img/banner.webp
 repo: raam989/Vid-Ripper
 platforms: [mac, windows, linux]
 builtWith: [Rust, Tauri 2, Svelte]
@@ -17,5 +18,9 @@ downloads:
     - 'Vid-Ripper-*-Linux-x86_64.tar.gz'
 screenshots:
   - { file: ./img/downloader.webp, id: downloader }
+  - { file: ./img/several-videos.webp, id: several }
+  - { file: ./img/browser-window.webp, id: browser }
+  - { file: ./img/downloads.webp, id: downloads }
   - { file: ./img/library.webp, id: library }
+  - { file: ./img/merge.webp, id: merge }
   - { file: ./img/settings.webp, id: settings }
