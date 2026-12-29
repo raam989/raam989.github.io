@@ -116,6 +116,8 @@ const coverWidth = cover ? Math.min(cover.width, 1800) : 0;
   .banner {
     display: block;
     width: 100%;
+    aspect-ratio: 13 / 5;
+    object-fit: cover;
     margin-bottom: 1.5rem;
     border-radius: calc(var(--radius) + 4px);
   }

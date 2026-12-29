@@ -96,3 +96,17 @@ test('the cards show the available systems, and the planned ones in grey', async
   await expect(systems('wall-roamer')).toHaveText([/Android/]);
   await expect(systems('wall-roamer')).not.toHaveClass(/planned/);
 });
+
+test('the banner has the same size and place on every app page', async ({ page }) => {
+  for (const viewport of viewports) {
+    await page.setViewportSize(viewport);
+    const boxes = [];
+    for (const id of ['vid-ripper', 'rust-view', 'wall-roamer']) {
+      await page.goto(`/apps/${id}/`);
+      boxes.push(await page.locator('main img.banner').boundingBox());
+    }
+    expect(boxes[0]).not.toBeNull();
+    expect(boxes[1], `${viewport.width}px`).toEqual(boxes[0]);
+    expect(boxes[2], `${viewport.width}px`).toEqual(boxes[0]);
+  }
+});
